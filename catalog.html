@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Películas</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="container">
+   <h1>🎬 Gestor de Películas</h1>
+     <p>Bienvenido <b>user</b> | <a href="../backend/logout.php">Cerrar sesión</a></p>
+
+    <p class="subtitle">Explora todas las películas disponibles</p>
+
+    <div class="grid">
+      <!-- Tarjeta de ejemplo -->
+      <div class="card">
+        <img src="imagenes/matrix.jpg" alt="Inception" class="card-img">
+        <div class="card-body">
+          <h3 class="card-title">Matrix</h3>
+          <p><strong>Año:</strong> 2000</p>
+          <p><strong>Género:</strong> Ciencia Ficción</p>
+          <a href="view.html?id=1" class="btn">Ver Detalles</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/terminator.jpg" alt="Interstellar" class="card-img">
+        <div class="card-body">
+          <h3 class="card-title">Terminator</h3>
+          <p><strong>Año:</strong> 1985</p>
+          <p><strong>Género:</strong> Ciencia Ficción</p>
+          <a href="view.html?id=2" class="btn">Ver Detalles</a>
+        </div>
+      </div>
+
+      <!-- Aquí se listarán dinámicamente todas las películas desde PHP -->
+    </div>
+  </div>
+</body>
+</html>
