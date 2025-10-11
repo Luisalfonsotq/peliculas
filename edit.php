@@ -1,5 +1,14 @@
 <?php
+session_start();
+
+// Verificar si el usuario está logueado
+if (!isset($_SESSION['usuario_id'])) {
+    header("Location: index.html");
+    exit();
+}
+
 include "conexion.php";
+$connection = getConnection();
 
 if (!isset($_GET['id'])) {
     echo "ID de película no proporcionado.";
@@ -44,7 +53,7 @@ try {
       <input type="number" name="year" placeholder="Año" value="<?php echo htmlspecialchars($pelicula['movie_year']); ?>" required>
       <input type="text" name="genere" placeholder="Género" value="<?php echo htmlspecialchars($pelicula['genere']); ?>" required>
       <label>Poster actual:</label><br>
-      <img src="./imagenes/<?php echo htmlspecialchars($pelicula['poster']); ?>" alt="imgPeli"><br><br>
+      <img src="./imagenes/<?php echo htmlspecialchars($pelicula['poster']); ?>" alt="Poster actual" class="poster-detail"><br><br>
       <input type="file" name="poster" accept="image/*">
       <button type="submit">Guardar Cambios</button>
       <a href="dashboard.php">Cancelar</a>

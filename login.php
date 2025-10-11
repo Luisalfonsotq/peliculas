@@ -1,5 +1,6 @@
 <?php
 require_once "./conexion.php";
+$connection = getConnection();
 session_start();
 
 // Asegurar que el método sea POST

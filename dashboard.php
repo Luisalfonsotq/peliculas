@@ -42,28 +42,9 @@ $usuario = $_SESSION['usuario_nombre'];
 
     <h2>Lista de Películas</h2>
     <div class="card-grid">
-      <div class="card">
-        <img src="./imagenes/terminator.jpg" alt="Terminator">
-        <h3>Terminator</h3>
-        <p>1985 | Ciencia Ficción</p>
-        <div class="actions">
-          <a href="./edit.html">Editar</a>
-          <a href="./delete.html">Eliminar</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <img src="./imagenes/matrix.jpg" alt="The Matrix">
-        <h3>The Matrix</h3>
-        <p>1999 | Acción</p>
-        <div class="actions">
-          <a href="./edit.html">Editar</a>
-          <a href="./delete.html">Eliminar</a>
-        </div>
-      </div>
-      <!-- Listar -->
       <?php
       include "conexion.php";
+      $connection = getConnection();
       try{
         $sqlGetAll = "SELECT id, title, movie_year, genere, poster FROM movies";
         $stmt = $connection->prepare($sqlGetAll);
@@ -73,17 +54,17 @@ $usuario = $_SESSION['usuario_nombre'];
         if(!empty($result)){
           foreach($result as $fila){
             echo "<div class='card'>";
-            echo "<img src='./imagenes/" . htmlspecialchars($fila["poster"]) . "'alt='" . htmlspecialchars($fila["title"]) . "'>";
+            echo "<img src='./imagenes/" . htmlspecialchars($fila["poster"]) . "' alt='" . htmlspecialchars($fila["title"]) . "'>";
             echo "<h3>" . htmlspecialchars($fila["title"]) . "</h3>";
             echo "<p>" . htmlspecialchars($fila["movie_year"]) . " | " . htmlspecialchars($fila["genere"]) . "</p>";
-            echo "  <div class='actions'>";
-            echo "    <a href='./edit.php?id=" . $fila["id"] . "'>Editar";
-            echo "    <a href='./delete.html?id=" . $fila["id"] . "'>Eliminar";
-            echo "  </div>";
+            echo "<div class='actions'>";
+            echo "<a href='./edit.php?id=" . $fila["id"] . "'>Editar</a>";
+            echo "<a href='./delete.php?id=" . $fila["id"] . "'>Eliminar</a>";
             echo "</div>";
-          } 
+            echo "</div>";
+          }
         } else{
-          echo "<p> No hay películas registradas. </p>";
+          echo "<p>No hay películas registradas.</p>";
         }
       }catch(PDOException $e){
         echo "Ha surgido un error: " . $e->getMessage();

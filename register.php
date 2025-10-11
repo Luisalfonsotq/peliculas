@@ -1,5 +1,6 @@
 <?php
 require_once "./conexion.php";
+$connection = getConnection();
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -11,6 +12,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Validar que coincidan las contraseñas
         if ($password !== $confirmPassword) {
             echo "<p style='color:red;'>Las contraseñas no coinciden.</p>";
+            echo "<a href='register.html'>Volver</a>";
+            exit();
+        }
+
+        // Validar longitud de usuario y contraseña
+        if (strlen($userName) < 3 || strlen($userName) > 50) {
+            echo "<p style='color:red;'>El nombre de usuario debe tener entre 3 y 50 caracteres.</p>";
+            echo "<a href='register.html'>Volver</a>";
+            exit();
+        }
+        if (strlen($password) < 6) {
+            echo "<p style='color:red;'>La contraseña debe tener al menos 6 caracteres.</p>";
             echo "<a href='register.html'>Volver</a>";
             exit();
         }
